@@ -6,7 +6,7 @@
 
 # FOXO Gateway
 
-**把 25 家 AI 渠道的免费额度，收进一个 `http://127.0.0.1:8080/v1`。**
+**把 25 家 AI 渠道的免费额度，收进一个 `http://127.0.0.1:8765/v1`。**
 
 装一个 App，手机就变成一台 **OpenAI 兼容网关**：协议翻译、流式转换、多账号轮换、一键签到，
 全部在设备内完成 —— 请求从你的手机直接发往厂商，**不经过作者或任何第三方服务器**。
@@ -237,7 +237,7 @@ curl http://127.0.0.1:8765/v1/chat/completions \
 网关页里藏着这个 App 最有意思的部分：一个悬浮在桌面上的桌宠。
 
 <div align="center">
-<img src="docs/screenshots/08_gw2.png" width="260" alt="桌宠形象" />
+<img src="screenshots/08_gw2.png" width="260" alt="桌宠形象" />
 </div>
 
 | 能力 | 说明 |
