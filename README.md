@@ -97,9 +97,9 @@ POST /v1/chat/completions      # 支持 "stream": true
 
 | 模型 / 对话 | 白嫖 | 服务商 |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/01_home.png" width="230" /> | <img src="docs/screenshots/02_free.png" width="230" /> | <img src="docs/screenshots/04_prov.png" width="230" /> |
+| <img src="docs/screenshots/01_home.png" width="230" /> | <img src="screenshots/02_free.png" width="230" /> | <img src="docs/screenshots/04_prov.png" width="230" /> |
 | **网关** | **桌宠形象** | **语音回复** |
-| <img src="docs/screenshots/07_gw.png" width="230" /> | <img src="docs/screenshots/08_gw2.png" width="230" /> | <img src="docs/screenshots/10_gw4.png" width="230" /> |
+| <img src="docs/screenshots/07_gw.png" width="230" /> | <img src="screenshots/08_gw2.png" width="230" /> | <img src="docs/screenshots/10_gw4.png" width="230" /> |
 
 <sub>界面为 `assets/index.html` 单文件前端，截图按手机视口 412×915（同真机 720×1600 @1.75x）渲染，版本 v3.1.5</sub>
 
