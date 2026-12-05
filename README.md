@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" width="100%" alt="FOXO Gateway" />
+<img src="assets/banner.svg" width="100%" alt="FOXO Gateway" />
 
 <br />
 
