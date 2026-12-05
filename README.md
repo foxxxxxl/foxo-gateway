@@ -39,32 +39,6 @@
 
 ---
 
-## 目录
-
-- [✨ 为什么是它](#-为什么是它)
-- [🖼️ 界面预览](#️-界面预览)
-- [🚀 快速开始](#-快速开始)
-- [🧩 渠道矩阵](#-渠道矩阵)
-  - [第 1 组 · 免登录直连](#第-1-组--免登录直连7-家)
-  - [第 2 组 · 免费额度](#第-2-组--免费额度11-家)
-  - [第 3 组 · 供应商账号](#第-3-组--供应商账号7-家)
-  - [第 4 组 · 自定义](#第-4-组--自定义)
-- [🔌 协议适配](#-协议适配)
-- [🐾 桌宠系统](#-桌宠系统)
-- [🎙️ 语音合成](#️-语音合成)
-- [🔄 更新机制](#-更新机制)
-- [🏗️ 架构](#️-架构)
-- [📁 目录结构](#-目录结构)
-- [🛠️ 构建](#️-构建)
-- [🗓️ 版本历史](#️-版本历史)
-- [❓ 常见问题](#-常见问题)
-- [🗺️ Roadmap](#️-roadmap)
-- [💛 支持作者](#-支持作者)
-- [🙏 致谢](#-致谢)
-- [⚠️ 免责声明](#️-免责声明)
-
----
-
 ## ✨ 为什么是它
 
 | 能力 | 说明 |
@@ -97,9 +71,9 @@ POST /v1/chat/completions      # 支持 "stream": true
 
 | 模型 / 对话 | 白嫖 | 服务商 |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/01_home.png" width="230" /> | <img src="screenshots/02_free.png" width="230" /> | <img src="docs/screenshots/04_prov.png" width="230" /> |
+| <img src="screenshots/01_home.png" width="230" /> | <img src="screenshots/02_free.png" width="230" /> | <img src="screenshots/04_prov.png" width="230" /> |
 | **网关** | **桌宠形象** | **语音回复** |
-| <img src="docs/screenshots/07_gw.png" width="230" /> | <img src="screenshots/08_gw2.png" width="230" /> | <img src="docs/screenshots/10_gw4.png" width="230" /> |
+| <img src="screenshots/07_gw.png" width="230" /> | <img src="screenshots/08_gw2.png" width="230" /> | <img src="screenshots/10_gw4.png" width="230" /> |
 
 <sub>界面为 `assets/index.html` 单文件前端，截图按手机视口 412×915（同真机 720×1600 @1.75x）渲染，版本 v3.1.5</sub>
 
