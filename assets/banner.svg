@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="FOXO Gateway">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A0E1A"/>
+      <stop offset="0.55" stop-color="#121032"/>
+      <stop offset="1" stop-color="#1B0F2E"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.18" cy="0.2" r="0.55">
+      <stop offset="0" stop-color="#6C5CE7" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#6C5CE7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.86" cy="0.85" r="0.6">
+      <stop offset="0" stop-color="#00D6A3" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#00D6A3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lineA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6C5CE7" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#8A7CFF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#00D6A3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.62" stop-color="#C9C2FF"/>
+      <stop offset="1" stop-color="#7EF0CE"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.6" cy="1.6" r="1.6" fill="#FFFFFF" fill-opacity="0.055"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="360" rx="0" fill="url(#bg)"/>
+  <rect width="1280" height="360" fill="url(#dots)"/>
+  <rect width="1280" height="360" fill="url(#glowA)"/>
+  <rect width="1280" height="360" fill="url(#glowB)"/>
+
+  <!-- routing lines -->
+  <g stroke="url(#lineA)" stroke-width="1.6" fill="none" opacity="0.9">
+    <path d="M 905 78 C 1010 78, 1040 150, 1128 156"/>
+    <path d="M 905 120 C 1010 120, 1050 160, 1128 178"/>
+    <path d="M 905 162 C 1000 162, 1052 176, 1128 200"/>
+    <path d="M 905 204 C 1000 204, 1052 196, 1128 222"/>
+    <path d="M 905 246 C 1010 246, 1040 220, 1128 244"/>
+  </g>
+  <g fill="#0A0E1A" stroke="#8A7CFF" stroke-width="1.6">
+    <circle cx="905" cy="78" r="5"/><circle cx="905" cy="120" r="5"/>
+    <circle cx="905" cy="162" r="5"/><circle cx="905" cy="204" r="5"/>
+    <circle cx="905" cy="246" r="5"/>
+  </g>
+  <g fill="#7EF0CE" opacity="0.95">
+    <circle cx="1128" cy="156" r="4.5"/><circle cx="1128" cy="178" r="4.5"/>
+    <circle cx="1128" cy="200" r="4.5"/><circle cx="1128" cy="222" r="4.5"/>
+    <circle cx="1128" cy="244" r="4.5"/>
+  </g>
+
+  <!-- logo mark -->
+  <g transform="translate(96,96)">
+    <rect x="0" y="0" width="96" height="96" rx="26" fill="#141A2E" stroke="#8A7CFF" stroke-opacity="0.55"/>
+    <rect x="0" y="0" width="96" height="96" rx="26" fill="url(#glowA)" opacity="0.5"/>
+    <path d="M30 68 V32 h34" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M30 50 h24" stroke="#7EF0CE" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="66" cy="66" r="9" fill="#8A7CFF"/>
+  </g>
+
+  <text x="220" y="140" font-family="Inter, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif"
+        font-size="64" font-weight="800" fill="url(#textGrad)" letter-spacing="0.5">FOXO Gateway</text>
+  <text x="222" y="186" font-family="Inter, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif"
+        font-size="21" font-weight="500" fill="#B9B4D6">把手机变成一台 OpenAI 兼容的 AI 网关 · 25 个渠道 · 本地直连</text>
+
+  <g font-family="Inter, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="15" font-weight="600">
+    <rect x="222" y="212" width="150" height="34" rx="17" fill="#6C5CE7" fill-opacity="0.18" stroke="#8A7CFF" stroke-opacity="0.5"/>
+    <text x="297" y="234" fill="#C9C2FF" text-anchor="middle">v3.1.5</text>
+    <rect x="386" y="212" width="188" height="34" rx="17" fill="#00D6A3" fill-opacity="0.14" stroke="#00D6A3" stroke-opacity="0.45"/>
+    <text x="480" y="234" fill="#8FF0D6" text-anchor="middle">Android 7.0+</text>
+    <rect x="588" y="212" width="200" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.22"/>
+    <text x="688" y="234" fill="#D8D4EB" text-anchor="middle">设备内直连 · 无中转</text>
+  </g>
+
+  <!-- right side labels -->
+  <g font-family="Inter, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="13" fill="#9C96B8">
+    <text x="1180" y="152" text-anchor="end">免登录直连</text>
+    <text x="1180" y="176" text-anchor="end">免费额度</text>
+    <text x="1180" y="200" text-anchor="end">账号签到</text>
+    <text x="1180" y="224" text-anchor="end">自定义</text>
+  </g>
+
+  <rect x="0" y="356" width="1280" height="4" fill="url(#lineA)"/>
+</svg>
