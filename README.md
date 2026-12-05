@@ -118,24 +118,24 @@ Authorization: Bearer <网关密钥>
 
 | 客户端 | Base URL 填法 |
 | :--- | :--- |
-| **Cherry Studio** | `http://<手机IP>:8080/v1`（同局域网）或 `http://127.0.0.1:8080/v1`（本机） |
+| **Cherry Studio** | `http://<手机IP>:8765/v1`（同局域网）或 `http://127.0.0.1:8765/v1`（本机） |
 | **ChatBox / LobeChat** | 同上，模型名从 `/v1/models` 里挑 |
-| **OpenAI SDK** | `base_url="http://127.0.0.1:8080/v1"` |
+| **OpenAI SDK** | `base_url="http://127.0.0.1:8765/v1"` |
 | **IDE 插件**（Cline / Continue 等） | 选「OpenAI Compatible」，填同上地址 |
 
 命令行验证一下：
 
 ```bash
-curl http://127.0.0.1:8080/v1/models \
+curl http://127.0.0.1:8765/v1/models \
   -H "Authorization: Bearer <网关密钥>"
 
-curl http://127.0.0.1:8080/v1/chat/completions \
+curl http://127.0.0.1:8765/v1/chat/completions \
   -H "Authorization: Bearer <网关密钥>" \
   -H "Content-Type: application/json" \
   -d '{"model":"<模型名>","messages":[{"role":"user","content":"你好"}],"stream":true}'
 ```
 
-> **提示**：想给同局域网的电脑用，就把手机 Wi-Fi 的 IP 填进去（`192.168.x.x:8080`）；
+> **提示**：想给同局域网的电脑用，就把手机 Wi-Fi 的 IP 填进去（`192.168.x.x:8765`）；
 > 只想本机用，保持 `127.0.0.1` 就好 —— 后者不会暴露到局域网。
 
 ---
