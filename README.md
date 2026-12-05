@@ -493,6 +493,6 @@ apksigner verify --print-certs app-release.apk
 
 **如果这个 README 帮到了你，别忘了 Star ⭐**
 
-<img src="docs/assets/logo.svg" width="56" alt="FOXO" />
+<img src="assets/logo.svg" width="56" alt="FOXO" />
 
 </div>
