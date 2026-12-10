@@ -1,7 +1,7 @@
 {
   "version": "3.5",
   "code": 379,
-  "url": "https://github.com/foxxxxxl/foxo-gateway/releases",
+  "url": "https://github.com/foxxxxxl/foxo-gateway/releases/download/v3.5/FOXO_3.5.apk",
   "note": "1. 移除全屏对话页，界面收敛为网关 + 桌宠\n2. 桌宠管理改版，模型库 82 模型 / 9 分组\n3. 新增运行概况统计（本机数据，不上传）\n4. 原生 FileApi + PermApi：12 项权限体检\n5. index.html 从 ~777KB 降到 ~520KB",
   "minVersion": "2.0"
 }
