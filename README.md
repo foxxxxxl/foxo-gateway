@@ -1,6 +1,5 @@
 <div align="center">
 <img src="docs/assets/app_icon.png" width="140" alt="FOXO 应用图标（v3.5）" />
-<img src="docs/assets/banner.svg" width="100%" alt="FOXO Gateway" />
 
 <p align="center">
 <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/kuaishou.svg" width="14" height="14" alt="快手" /> 快手　中樂FOXO　│　QQ群 <b>1047522010</b>
