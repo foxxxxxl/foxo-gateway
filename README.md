@@ -1,6 +1,10 @@
 <div align="center">
 <img src="docs/assets/banner.svg" width="100%" alt="FOXO Gateway" />
 
+<p align="center">
+<img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/kuaishou.svg" width="14" height="14" alt="快手" /> 快手　中樂FOXO　│　QQ群 <b>1047522010</b>
+</p>
+
 # FOXO Gateway
 
 **把 25 家 AI 渠道的免费额度，收进一个 `http://127.0.0.1:8765/v1`。**
@@ -29,24 +33,15 @@ FOXO 走第三条路：**在手机上把协议统一掉**，对外只暴露一�
 
 ## 界面预览
 
-| 首页 | 白嫖渠道 | 服务商 |
+全部截图来自 v3.5 真机（Android）。
+
+| 桌宠管理 | 模型库（82 模型 / 9 分组） | 运行概况 |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/01_home.png" width="220" /> | <img src="docs/screenshots/02_free.png" width="220" /> | <img src="docs/screenshots/04_prov.png" width="220" /> |
+| <img src="docs/screenshots/11_petmanage.png" width="220" /> | <img src="docs/screenshots/12_modellib.png" width="220" /> | <img src="docs/screenshots/13_stats.png" width="220" /> |
 
-| 桌宠管理 | 模型库 | 网关 |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/11_petmanage.png" width="220" /> | <img src="docs/screenshots/12_modellib.png" width="220" /> | <img src="docs/screenshots/14_gateway.png" width="220" /> |
-
-<details>
-<summary>更多截图（网关运行 / 运行概况 / 功能拼图）</summary>
-
-| 网关运行 | 网关详情 | 运行概况 |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/07_gw.png" width="220" /> | <img src="docs/screenshots/08_gw2.png" width="220" /> | <img src="docs/screenshots/13_stats.png" width="220" /> |
-
-<img src="docs/screenshots/15_features.png" width="640" alt="功能拼图" />
-
-</details>
+| 网关状态（127.0.0.1:8765） | 功能一览 |
+| :---: | :---: |
+| <img src="docs/screenshots/14_gateway.png" width="220" /> | <img src="docs/screenshots/15_features.png" width="440" /> |
 
 ---
 
@@ -55,9 +50,10 @@ FOXO 走第三条路：**在手机上把协议统一掉**，对外只暴露一�
 - **25 个内置渠道**，覆盖免登录直连、免费额度、供应商账号三类，装好即用一部分，其余填 Key 或登录即可
 - **本地 OpenAI 兼容网关**，标准 `/v1/chat/completions`，支持流式（SSE）与非流式
 - **多账号 / 多模型轮换**，失败自动切下一个上游，避免单个额度打满就断供
-- **模型库统一管理**，勾选哪些模型暴露给网关，按分组搜索过滤
+- **82 个模型、9 个分组**，在模型库里勾选哪些模型暴露给网关，搜索过滤、一键切换
 - **一键签到**，支持的渠道在 App 内直接领每日额度
 - **桌宠**：8 套形象、71 段动画，贴边悬挂、调大小、语音回复，可作为网关的对话入口
+- **运行概况**：成功 / 失败请求数、Token 用量、平均延迟，全部是本机数据、不上传
 - **静默自动更新**，从 `foxo_version.json` 检查，7 条镜像自动回退
 
 ---
@@ -156,12 +152,7 @@ curl http://127.0.0.1:8765/v1/chat/completions \
 - **双模式**：可直接聊，也可作为本地网关的前端入口
 - 在 **「桌宠管理」** 页切换形象、调大小、开关悬浮窗
 
-<details>
-<summary>桌宠管理界面</summary>
-
 <img src="docs/screenshots/11_petmanage.png" width="360" alt="桌宠管理" />
-
-</details>
 
 ---
 
