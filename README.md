@@ -1,4 +1,5 @@
 <div align="center">
+<img src="docs/assets/app_icon.png" width="140" alt="FOXO 应用图标（v3.5）" />
 <img src="docs/assets/banner.svg" width="100%" alt="FOXO Gateway" />
 
 <p align="center">

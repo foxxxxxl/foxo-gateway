@@ -1,7 +1,8 @@
 # 从源码重建 FOXO_3.5.apk
 
 本仓库包含重建 APK 所需的**全部项目源码**：单文件前端、完整 dex（含 smali 源）、
-新增原生类的 Java 源、二进制 AXML manifest、版本号补丁脚本。
+新增原生类的 Java 源、二进制 AXML manifest、v3.5 应用图标（5 档 mipmap + 原图）、
+版本号补丁脚本。
 
 ## 前置条件
 
@@ -26,9 +27,9 @@ C:\Users\foxxoo\.zcode\workspace\default\apkwork\tools\smali.jar
 
 ## 底包 `base/FOXO.base.apk`
 
-`repack.py` 只在原始 FOXO 底包上做三处替换：`AndroidManifest.xml`、
-`assets/index.html`、`classes.dex`。其余内容（`resources.arsc`、资源、native 库、
-桌宠素材）原样保留。因此需要一个未打本项目补丁的底包。
+`repack.py` 只在原始 FOXO 底包上做四处替换：`AndroidManifest.xml`、
+`assets/index.html`、`classes.dex`、`res/mipmap-*/ic_launcher.png`（v3.5 新图标）。
+其余内容（`resources.arsc`、资源、native 库、桌宠素材）原样保留。因此需要一个未打本项目补丁的底包。
 
 底包体积大（约 149 MB，主要是桌宠动画）且受原项目授权约束，**不随仓库分发**。
 请从 [Releases](https://github.com/foxxxxxl/foxo-gateway/releases) 下载，

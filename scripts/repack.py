@@ -8,6 +8,7 @@ Inputs (relative to repo root):
     app/AndroidManifest.xml   binary AXML with versionName=3.5 / versionCode=379
     app/assets/index.html     single-file frontend
     app/classes.dex           complete dex (backend smali + added Java classes)
+    app/res/mipmap-*/ic_launcher.png   launcher icons (v3.5 new app icon)
     base/FOXO.base.apk        pristine reference APK (not redistributed; see BUILD.md)
 
 Output:
@@ -28,6 +29,7 @@ BASE = os.path.join(ROOT, "base", "FOXO.base.apk")
 MAN = os.path.join(ROOT, "app", "AndroidManifest.xml")
 HTML = os.path.join(ROOT, "app", "assets", "index.html")
 DEX = os.path.join(ROOT, "app", "classes.dex")
+ICON_DIR = os.path.join(ROOT, "app", "res")
 OUT = os.path.join(ROOT, "FOXO_3.5.apk")
 UNSIGNED = os.path.join(ROOT, "build_unsigned.apk")
 ALIGNED = os.path.join(ROOT, "build_aligned.apk")
@@ -40,7 +42,15 @@ for p in (BASE, MAN, HTML, DEX):
 man_bytes = open(MAN, "rb").read()
 html_bytes = open(HTML, "rb").read()
 dex_bytes = open(DEX, "rb").read()
-print("man", len(man_bytes), "html", len(html_bytes), "dex", len(dex_bytes))
+icons = {}
+if os.path.isdir(ICON_DIR):
+    for sub in os.listdir(ICON_DIR):
+        if not sub.startswith("mipmap-"):
+            continue
+        p = os.path.join(ICON_DIR, sub, "ic_launcher.png")
+        if os.path.isfile(p):
+            icons["res/%s/ic_launcher.png" % sub] = open(p, "rb").read()
+print("man", len(man_bytes), "html", len(html_bytes), "dex", len(dex_bytes), "icons", len(icons))
 
 changed = []
 for p in (UNSIGNED, ALIGNED, SIGNED, OUT):
@@ -58,6 +68,9 @@ with zipfile.ZipFile(BASE) as zin, zipfile.ZipFile(UNSIGNED, "w") as zout:
             changed.append(it.filename)
         elif it.filename == "classes.dex":
             data, ct = dex_bytes, zipfile.ZIP_STORED
+            changed.append(it.filename)
+        elif it.filename in icons:
+            data = icons[it.filename]
             changed.append(it.filename)
         zi = zipfile.ZipInfo(it.filename, date_time=it.date_time)
         zi.compress_type = ct
