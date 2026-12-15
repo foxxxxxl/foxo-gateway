@@ -7,6 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0c11" media="(prefers-color-scheme: dark)">
 <title>FOXO</title>
+<!-- 首屏主题：必须在样式表之前跑，否则深色模式会先闪一下浅色再变深 -->
+<script>try{var _t=localStorage.getItem('ofm.theme');if(_t==='dark'||_t==='light'){document.documentElement.setAttribute('data-theme',_t);}}catch(_e){}</script>
 <style>
 /* ============================================================
    FOXO v7 · "Klein Console" design system
@@ -924,6 +926,9 @@ input.pk{transition:transform .18s var(--ease-spring),background var(--t) var(--
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}
   .ux-ring{display:none;}
 }
+/* ---------- web phone agent ---------- */
+.agent-entry{margin:12px 0 2px;}
+
   </style>
 </head>
 <body>
@@ -980,6 +985,11 @@ input.pk{transition:transform .18s var(--ease-spring),background var(--t) var(--
 
         <div class="batch-list" id="batchResults" style="display:none;"></div>
       </div>
+
+      <button class="king-item agent-entry" type="button" data-goto="agent" style="width:100%;margin:12px 0 2px;">
+        <span class="king-ic k-ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 20.2 7v10L12 21.4 3.8 17V7L12 2.6Z"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg></span>
+        <span>对话 · 手机智能体</span>
+      </button>
 
       <div id="resultWrap"></div>
 
@@ -1251,10 +1261,10 @@ input.pk{transition:transform .18s var(--ease-spring),background var(--t) var(--
       <div class="card" id="updCard">
         <div class="card-head">
           <div><h3>版本更新</h3><p>打开软件时自动检查，有新版本会提示</p></div>
-          <span class="chan-pill" id="updPill" style="font-size:12px;padding:3px 9px;">3.5</span>
+          <span class="chan-pill" id="updPill" style="font-size:12px;padding:3px 9px;">3.5.1</span>
         </div>
         <div class="row-link" style="border-top:0;margin-top:0;padding-top:2px;cursor:default;">
-          <span class="t-label">当前版本 <b id="updCurVer">3.5</b></span>
+          <span class="t-label">当前版本 <b id="updCurVer">3.5.1</b></span>
           <span class="row-link-r"><b id="updState">未检查</b></span>
         </div>
         <button class="btn primary" id="btnUpdCheck" type="button" style="margin-top:12px;width:100%;">检查更新</button>
@@ -1322,6 +1332,11 @@ input.pk{transition:transform .18s var(--ease-spring),background var(--t) var(--
   </main>
 
   <nav class="tabbar" id="tabbar">
+
+    <button class="tab" data-page="agent">
+      <span class="ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 20.2 7v10L12 21.4 3.8 17V7L12 2.6Z"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg></span>
+      <span>对话</span>
+    </button>
     <button class="tab is-active" data-page="home">
       <span class="ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 20 7.4l-8 4.2-8-4.2 8-4.2Z"/><path d="M4 12.1 12 16.3l8-4.2"/><path d="M4 16.6 12 20.8l8-4.2"/></svg></span>
       <span>模型</span>
@@ -1341,6 +1356,10 @@ input.pk{transition:transform .18s var(--ease-spring),background var(--t) var(--
       <span class="ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M7.9 16.1a5.8 5.8 0 0 1 0-8.2M16.1 7.9a5.8 5.8 0 0 1 0 8.2"/><path d="M5 19a9.9 9.9 0 0 1 0-14M19 5a9.9 9.9 0 0 1 0 14"/></svg></span>
       <span>网关</span>
     </button>
+    <section class="page" id="page-agent">
+      <div style="padding:24px;text-align:center;color:var(--text);">正在打开手机智能体…</div>
+    </section>
+
   </nav>
 </div>
 
@@ -8003,7 +8022,7 @@ input.pk{transition:transform .18s var(--ease-spring),background var(--t) var(--
   }
 
   
-  var pageMap = { home: 'page-home', free: 'page-free', prov: 'page-prov', pick: 'page-pick', gw: 'page-gw' };
+  var pageMap = { home: 'page-home', agent: 'page-agent', free: 'page-free', prov: 'page-prov', pick: 'page-pick', gw: 'page-gw' };
 
   function showPage(name) {
     Object.keys(pageMap).forEach(function (k) {
@@ -8020,6 +8039,12 @@ input.pk{transition:transform .18s var(--ease-spring),background var(--t) var(--
     if (name === 'prov') renderProv();
     if (name === 'pick') renderPick();
     if (name === 'gw') { refreshGw(); renderGwModels(); }
+    if (name === 'agent') {
+      setTimeout(function () {
+        location.href = 'file:///android_asset/agent.html?from=foxo&t=' + Date.now();
+      }, 30);
+      return;
+    }
 
   }
 
@@ -9128,7 +9153,7 @@ input.pk{transition:transform .18s var(--ease-spring),background var(--t) var(--
 
     /* ---------------- 版本更新 ---------------- */
     (function () {
-      var APP_VER = '3.5';
+      var APP_VER = '3.5.1';
       var APP_LEGACY = 15;
       var K_URL = 'upd_url', K_SKIP = 'upd_skip', K_LAST = 'upd_last';
       var GH_REPO = 'foxxxxxl/foxxooooooooo';
@@ -9504,7 +9529,7 @@ input.pk{transition:transform .18s var(--ease-spring),background var(--t) var(--
     if (savedWKey) $('inLanKey').value = savedWKey;
 
     setTimeout(loadModels, 250);
-    setTimeout(function () { klAutoFetchAll(true); }, 900);
+    // 去掉重复的强制拉取：loadModels 内部已调用 klAutoFetchAll(true)，这里原本 900ms 再拉一遍，导致每次打开都多等一轮网络
     if (provEnabled('zhipu').length && !(state.provModels.zhipu || []).length) {
       setTimeout(zhipuFetchModels, 1200);
     }
@@ -11364,15 +11389,17 @@ html[data-theme="dark"] .gw-prompt:focus{box-shadow:0 0 0 3px rgba(95,216,230,.1
 /* 2) 运行概况改到模型库下面：4 个 KPI 走 2x2 */
 .kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
 
-/* 3) 页面进场只做淡入：残留的 transform 会让 position:sticky 失效 */
-.page.is-active{animation:v11In .18s var(--ease);}
-@keyframes v11In{from{opacity:0;}to{opacity:1;}}
+/* 3) 页面进场不做动画：淡入会让首屏内容先透明再浮现，看起来像"UI 还没出来" */
+.page.is-active{animation:none;}
 
 /* 4) 选模型页：标题 + 工具条固定，只有下面的列表滚动 */
 #page-pick.is-active{
-  display:flex;flex-direction:column;height:100vh;overflow:hidden;
-  padding-top:calc(14px + 52px);
-  padding-bottom:calc(118px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;overflow:hidden;
+  height:100vh;
+  height:100dvh;
+  margin-bottom:-112px;
+  margin-bottom:calc(-112px - env(safe-area-inset-bottom));
+  padding-bottom:0;
 }
 #page-pick .page-title{flex:none;}
 #page-pick .pick-bar{
@@ -11386,13 +11413,20 @@ html[data-theme="dark"] .gw-prompt:focus{box-shadow:0 0 0 3px rgba(95,216,230,.1
   flex:1 1 auto;min-height:0;overflow-y:auto;
   -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   scrollbar-width:none;
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));
 }
 #page-pick #pickList::-webkit-scrollbar{width:0;height:0;}
 #page-pick > div[style]{flex:none;}
 
 /* 5) 底栏整体下移一点 */
-.tabbar{bottom:calc(38px + env(safe-area-inset-bottom));}
-.app{padding-bottom:calc(160px + env(safe-area-inset-bottom));}
+.tabbar{
+  bottom:calc(38px + env(safe-area-inset-bottom));
+  box-shadow:-5px -5px 12px rgba(255,255,255,.92), 0 1px 2px rgba(148,158,175,.10);
+}
+html[data-theme="dark"] .tabbar{
+  box-shadow:-4px -4px 10px rgba(255,255,255,.05), 0 1px 2px rgba(0,0,0,.30);
+}
+.app{padding-bottom:112px;padding-bottom:calc(112px + env(safe-area-inset-bottom));}
 
 /* 6) 网关系统提示词：跟服务商 URL / 密钥框一样的内凹灰框 */
 .gw-prompt{

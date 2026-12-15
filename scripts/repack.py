@@ -28,6 +28,7 @@ KSPASS = os.environ.get("FOXO_KS_PASS") or "android"
 BASE = os.path.join(ROOT, "base", "FOXO.base.apk")
 MAN = os.path.join(ROOT, "app", "AndroidManifest.xml")
 HTML = os.path.join(ROOT, "app", "assets", "index.html")
+AGENT = os.path.join(ROOT, "app", "assets", "agent.html")
 DEX = os.path.join(ROOT, "app", "classes.dex")
 ICON_DIR = os.path.join(ROOT, "app", "res")
 OUT = os.path.join(ROOT, "FOXO_3.5.apk")
@@ -35,12 +36,13 @@ UNSIGNED = os.path.join(ROOT, "build_unsigned.apk")
 ALIGNED = os.path.join(ROOT, "build_aligned.apk")
 SIGNED = os.path.join(ROOT, "build_signed.apk")
 
-for p in (BASE, MAN, HTML, DEX):
+for p in (BASE, MAN, HTML, AGENT, DEX):
     if not os.path.exists(p):
         sys.exit("missing " + p)
 
 man_bytes = open(MAN, "rb").read()
 html_bytes = open(HTML, "rb").read()
+agent_bytes = open(AGENT, "rb").read()
 dex_bytes = open(DEX, "rb").read()
 icons = {}
 if os.path.isdir(ICON_DIR):
@@ -50,7 +52,8 @@ if os.path.isdir(ICON_DIR):
         p = os.path.join(ICON_DIR, sub, "ic_launcher.png")
         if os.path.isfile(p):
             icons["res/%s/ic_launcher.png" % sub] = open(p, "rb").read()
-print("man", len(man_bytes), "html", len(html_bytes), "dex", len(dex_bytes), "icons", len(icons))
+print("man", len(man_bytes), "html", len(html_bytes), "agent", len(agent_bytes),
+      "dex", len(dex_bytes), "icons", len(icons))
 
 changed = []
 for p in (UNSIGNED, ALIGNED, SIGNED, OUT):
@@ -78,6 +81,10 @@ with zipfile.ZipFile(BASE) as zin, zipfile.ZipFile(UNSIGNED, "w") as zout:
         zi.internal_attr = it.internal_attr
         zi.create_system = it.create_system
         zout.writestr(zi, data)
+    agent_info = zipfile.ZipInfo("assets/agent.html", date_time=(2024, 1, 1, 0, 0, 0))
+    agent_info.compress_type = zipfile.ZIP_DEFLATED
+    zout.writestr(agent_info, agent_bytes)
+    changed.append("assets/agent.html")
 print("changed", changed)
 
 r = subprocess.run([os.path.join(BT, "zipalign.exe"), "-f", "-p", "4", UNSIGNED, ALIGNED],
