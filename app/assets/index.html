@@ -8041,7 +8041,8 @@ input.pk{transition:transform .18s var(--ease-spring),background var(--t) var(--
     if (name === 'gw') { refreshGw(); renderGwModels(); }
     if (name === 'agent') {
       setTimeout(function () {
-        location.href = 'file:///android_asset/agent.html?from=foxo&t=' + Date.now();
+        var _base = location.href.replace(/[^/]*$/, '').replace(/index\.html$/, '');
+        location.href = _base + 'agent.html?from=foxo&t=' + Date.now();
       }, 30);
       return;
     }
